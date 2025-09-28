@@ -1,0 +1,419 @@
+/* Variables CSS para colores y espaciado */
+:root {
+    --primary-color: #007bff;
+    --primary-hover: #0056b3;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --danger-hover: #c82333;
+    --warning-color: #ffc107;
+    --light-bg: #f8f9fa;
+    --white: #ffffff;
+    --gray-100: #f8f9fa;
+    --gray-200: #e9ecef;
+    --gray-300: #dee2e6;
+    --gray-400: #ced4da;
+    --gray-600: #6c757d;
+    --gray-800: #343a40;
+    --shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    --shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+    --border-radius: 0.5rem;
+    --transition: all 0.3s ease;
+}
+
+/* Reset y estilos base */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* Contenedor principal */
+main {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-lg);
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+h1 {
+    color: var(--gray-800);
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2.5rem;
+    font-weight: 300;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+h1::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-color), var(--success-color));
+    border-radius: 2px;
+}
+
+/* Estilos para el formulario */
+#nueva-tarea {
+    background: var(--gray-100);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 2rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    border: 2px solid transparent;
+    transition: var(--transition);
+}
+
+#nueva-tarea:focus-within {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+#tarea {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--gray-300);
+    border-radius: calc(var(--border-radius) - 0.1rem);
+    font-size: 1rem;
+    transition: var(--transition);
+    background: var(--white);
+    color: white;
+}
+
+#tarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    transform: translateY(-1px);
+}
+
+#tarea::placeholder {
+    color: var(--gray-600);
+    font-style: italic;
+}
+
+button {
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(45deg, var(--primary-color), #0069d9);
+    color: var(--white);
+    border: none;
+    border-radius: calc(var(--border-radius) - 0.1rem);
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+}
+
+button:hover {
+    background: linear-gradient(45deg, var(--primary-hover), #0056b3);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+/* Estilos para la lista */
+#tasks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    min-height: 200px;
+}
+
+#tasks:empty::before {
+    content: '📝 No hay tareas pendientes. ¡Agrega tu primera tarea!';
+    display: block;
+    text-align: center;
+    color: var(--gray-600);
+    font-style: italic;
+    padding: 3rem;
+    background: var(--gray-100);
+    border-radius: var(--border-radius);
+    border: 2px dashed var(--gray-300);
+}
+
+.task-item {
+    background: var(--white);
+    border: 2px solid var(--gray-200);
+    border-radius: var(--border-radius);
+    padding: 1rem 1.25rem;
+    margin: 0.75rem 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.task-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 4px;
+    background: var(--primary-color);
+    transition: var(--transition);
+}
+
+.task-item:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+    border-color: var(--primary-color);
+}
+
+.task-item:hover::before {
+    width: 6px;
+    background: linear-gradient(135deg, var(--primary-color), var(--success-color));
+}
+
+/* Checkbox personalizado */
+.task-checkbox {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    appearance: none;
+    border: 2px solid var(--gray-400);
+    border-radius: 6px;
+    background: var(--white);
+    transition: var(--transition);
+}
+
+.task-checkbox:checked {
+    background: var(--success-color);
+    border-color: var(--success-color);
+}
+
+.task-checkbox:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--white);
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.task-checkbox:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.task-text {
+    flex: 1;
+    font-size: 1rem;
+    color: var(--gray-800);
+    transition: var(--transition);
+    font-weight: 400;
+    word-wrap: break-word;
+}
+
+.task-item.completed {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    border-color: var(--success-color);
+    opacity: 0.8;
+}
+
+.task-item.completed::before {
+    background: var(--success-color);
+}
+
+.task-item.completed .task-text {
+    text-decoration: line-through;
+    color: var(--gray-600);
+}
+
+.delete-btn {
+    background: linear-gradient(45deg, var(--danger-color), #e74c3c);
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    border-radius: calc(var(--border-radius) - 0.2rem);
+    font-weight: 500;
+    min-width: 80px;
+    position: relative;
+    overflow: hidden;
+}
+
+.delete-btn:hover {
+    background: linear-gradient(45deg, var(--danger-hover), #c0392b);
+    transform: translateY(-1px);
+}
+
+.delete-btn::before {
+    content: '🗑️';
+    margin-right: 0.5rem;
+}
+
+/* Animaciones */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+}
+
+.task-item {
+    animation: slideInUp 0.3s ease-out;
+}
+
+/* Estados especiales eliminados - todas las tareas se ven igual */
+
+/* Indicadores de estado eliminados */
+
+/* Scrollbar personalizada */
+#tasks::-webkit-scrollbar {
+    width: 8px;
+}
+
+#tasks::-webkit-scrollbar-track {
+    background: var(--gray-200);
+    border-radius: 4px;
+}
+
+#tasks::-webkit-scrollbar-thumb {
+    background: var(--gray-400);
+    border-radius: 4px;
+}
+
+#tasks::-webkit-scrollbar-thumb:hover {
+    background: var(--gray-600);
+}
+
+/* Responsive design mejorado */
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+    
+    main {
+        padding: 1.5rem;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    #nueva-tarea {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+    
+    button {
+        width: 100%;
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 0.5rem;
+    }
+    
+    main {
+        padding: 1rem;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    .task-item {
+        padding: 0.75rem;
+        flex-wrap: wrap;
+    }
+    
+    .task-text {
+        font-size: 0.875rem;
+        min-width: 100%;
+        margin-bottom: 0.5rem;
+    }
+    
+    .delete-btn {
+        min-width: 60px;
+        padding: 0.375rem 0.75rem;
+        font-size: 0.75rem;
+    }
+}
+
+/* Efectos de enfoque mejorados */
+*:focus {
+    outline: none;
+}
+
+/* Modo oscuro (opcional) */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --white: #1a1a1a;
+        --gray-100: #2d2d2d;
+        --gray-200: #404040;
+        --gray-300: #5a5a5a;
+        --gray-800: #e0e0e0;
+        --light-bg: #1a1a1a;
+    }
+    
+    body {
+        background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    }
+    
+    main {
+        background: var(--white);
+        color: var(--gray-800);
+    }
+}
